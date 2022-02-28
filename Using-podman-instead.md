@@ -1,6 +1,6 @@
 On Rocky Linux 8.5, equivalent of quickstart is:
 
-```shell
+```bash
 # yum install -y podman
 # mkdir -p /srv/docker/squid/{log,cache}
 # chcon -Rt svirt_sandbox_file_t !$

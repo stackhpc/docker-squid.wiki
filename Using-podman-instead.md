@@ -12,3 +12,12 @@ NB: If the host's network MTU is smaller than podman's default of 1500 (e.g. som
 - `--network slirp4netns:mtu=MTU` to set MTU for default rootless user network stack.
 
 If you already have networking up you will need to stop all containers using it and then run `podman network prune`.
+
+# Failures to start
+If the node running squid did not shut down gracefully, rerunning the `podman run` command will probably fail like this:
+```
+# problem
+Error: error creating container storage: the container name "squid" is already in use by "656e0a81bb466aae3d5422e18c0a007decf4bea34321c09c26f09a88a105e14a". You have to remove that container to be able to reuse that name.: that name is already in use
+# solution
+podman rm -f 656e0a81bb466aae3d5422e18c0a007decf4bea34321c09c26f09a88a105e14a
+```

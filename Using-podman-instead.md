@@ -2,9 +2,9 @@ On Rocky Linux 8.5, equivalent of quickstart is:
 
 ```bash
 # yum install -y podman
-# mkdir -p /srv/docker/squid/{log,cache}
+# mkdir -p /srv/podman/squid/{log,cache}
 # chcon -Rt svirt_sandbox_file_t !$
-# podman run --name squid -d --restart=always   --publish 3128:3128   --volume /srv/docker/squid/log:/var/log/squid   --volume /srv/docker/squid/cache:/var/spool/squid   stackhpc/squid:4.4-8
+# podman run --name squid -d --restart=always --publish 3128:3128 --volume /srv/podman/squid/log:/var/log/squid --volume /srv/podman/squid/cache:/var/spool/squid stackhpc/squid:4.4-8
 ```
 
 NB: If the host's network MTU is smaller than podman's default of 1500 (e.g. some smslabs at 1442) then you can either insert:
